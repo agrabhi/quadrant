@@ -17,8 +17,11 @@ internal static class AppInfo
     /// <summary>"Quadrant Beta" (or just "Quadrant").</summary>
     public static string Title => Channel.Length == 0 ? "Quadrant" : $"Quadrant {Channel}";
 
-    /// <summary>"Quadrant 0.1.12 Beta".</summary>
-    public static string NameAndVersion => Channel.Length == 0 ? $"Quadrant {Version}" : $"Quadrant {Version} {Channel}";
+    /// <summary>Full product name, as reserved in the Microsoft Store.</summary>
+    public const string ProductName = "Quadrant Window Manager";
+
+    /// <summary>"Quadrant Window Manager 0.1.12 Beta".</summary>
+    public static string NameAndVersion => Channel.Length == 0 ? $"{ProductName} {Version}" : $"{ProductName} {Version} {Channel}";
 
     private static string ReadChannel()
     {

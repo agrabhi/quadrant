@@ -11,7 +11,7 @@
   <Identity Name="$IDENTITY_NAME$" Publisher="$PUBLISHER$" Version="$VERSION$" ProcessorArchitecture="$ARCH$" />
 
   <Properties>
-    <DisplayName>Quadrant</DisplayName>
+    <DisplayName>Quadrant Window Manager</DisplayName>
     <PublisherDisplayName>$PUBLISHER_DISPLAY_NAME$</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -27,7 +27,7 @@
   <Applications>
     <Application Id="Quadrant" Executable="Quadrant.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Quadrant"
+        DisplayName="Quadrant Window Manager"
         Description="Snap windows into halves, quarters and thirds with keyboard shortcuts or by dragging them to a screen edge."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"

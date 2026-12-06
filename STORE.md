@@ -3,7 +3,7 @@
 ## One-time setup
 
 1. **Developer account.** Go to https://storedeveloper.microsoft.com, choose **Get started for free**, then **Individual developer**. Sign in with a personal Microsoft account and complete the ID check.
-2. **Reserve the name.** In Partner Center, open **Apps and games**, choose **New product → MSIX or PWA app**, and reserve the name. If "Quadrant" is taken, pick another name. The app's display name then needs updating in `packaging/AppxManifest.xml`, `Quadrant.csproj` and the tray text.
+2. **Reserve the name.** Done: the reserved Store name is **Quadrant Window Manager** (plain "Quadrant" was taken). It must match `DisplayName` in `packaging/AppxManifest.xml` exactly. The publisher display name is **Tambark Creek Solutions**.
 3. **Product identity.** In the app's **Product identity** page, copy these three values into `packaging/store-identity.json`:
    - `Package/Identity/Name` → `IdentityName`
    - `Package/Identity/Publisher` → `Publisher`
