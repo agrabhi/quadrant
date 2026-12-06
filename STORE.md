@@ -11,6 +11,19 @@
 
    Commit and push. The next GitHub build produces an uploadable package.
 
+## Test the Store package before submitting
+
+1. Turn on **Developer Mode**: Settings → System → For developers.
+2. Download the **Quadrant-MicrosoftStore** artifact from the latest GitHub build and unzip it.
+3. In PowerShell, from this repo's folder:
+   ```powershell
+   .\packaging\test-install.ps1 -Bundle "$HOME\Downloads\Quadrant_0.1.8.0.msixbundle"
+   ```
+   (Use the real file name.) If PowerShell refuses to run scripts, first run
+   `Set-ExecutionPolicy -Scope Process Bypass`.
+4. Start **Quadrant Window Manager** from the Start menu and check it.
+5. Remove the test install with `.\packaging\test-install.ps1 -Uninstall` before installing from the Store.
+
 ## Each release
 
 1. Open the latest successful **Build** run on the GitHub **Actions** tab and download the **Quadrant-MicrosoftStore** artifact. It contains a `.msixbundle` file.
