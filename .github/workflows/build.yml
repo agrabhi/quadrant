@@ -29,7 +29,7 @@ jobs:
 
       - name: Publish standalone exe files
         shell: pwsh
-        run: ./publish.ps1
+        run: ./publish.ps1 -Version "0.1.${{ github.run_number }}"
 
       - name: Package
         shell: pwsh

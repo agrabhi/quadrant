@@ -36,7 +36,7 @@ public sealed class TrayApp : ApplicationContext
         _tray = new NotifyIcon
         {
             Icon = AppIcon.Load(),
-            Text = "Quadrant",
+            Text = AppInfo.Title,
             Visible = true,
         };
         _tray.MouseUp += (_, e) =>
@@ -107,7 +107,7 @@ public sealed class TrayApp : ApplicationContext
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Edit Settings…", null, (_, _) => OpenSettingsFile());
         menu.Items.Add("Reload Settings", null, (_, _) => ReloadSettings());
-        menu.Items.Add("About Quadrant", null, (_, _) => ShowAbout());
+        menu.Items.Add($"About {AppInfo.Title}…", null, (_, _) => ShowAbout());
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Quit", null, (_, _) => ExitThread());
 
@@ -122,7 +122,7 @@ public sealed class TrayApp : ApplicationContext
         _drag.Enabled = !paused;
         if (paused) _hotkeys.UnregisterAll();
         else ReportHotkeyProblems(_hotkeys.RegisterAll(_settings));
-        _tray.Text = paused ? "Quadrant (paused)" : "Quadrant";
+        _tray.Text = paused ? $"{AppInfo.Title} (paused)" : AppInfo.Title;
     }
 
     private void ReloadSettings()
@@ -151,11 +151,10 @@ public sealed class TrayApp : ApplicationContext
 
     private void ShowAbout()
     {
-        var v = typeof(TrayApp).Assembly.GetName().Version?.ToString(3) ?? "";
         MessageBox.Show(
-            $"Quadrant {v}\n\nSnap windows with keyboard shortcuts or by dragging them to a screen edge.\n\n" +
+            $"{AppInfo.NameAndVersion}\n\nSnap windows with keyboard shortcuts or by dragging them to a screen edge.\n\n" +
             $"Settings file:\n{Settings.FilePath}\n\nAfter editing it, choose \"Reload Settings\" from the tray menu.",
-            "About Quadrant", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            $"About {AppInfo.Title}", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void ReportHotkeyProblems(List<string> problems)

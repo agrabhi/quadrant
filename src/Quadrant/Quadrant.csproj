@@ -14,6 +14,11 @@
     <AssemblyName>Quadrant</AssemblyName>
     <RootNamespace>Quadrant</RootNamespace>
     <Version>0.1.0</Version>
+    <!-- Release channel shown in the app and in the exe's file properties ("Product version").
+         Set to empty when the app leaves beta. -->
+    <ReleaseChannel>beta</ReleaseChannel>
+    <InformationalVersion Condition="'$(ReleaseChannel)' != ''">$(Version)-$(ReleaseChannel)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>Quadrant</Product>
     <Description>Keyboard and drag-to-edge window snapping for Windows.</Description>
     <Copyright>Copyright (c) 2026 Abhishek Agrawal</Copyright>

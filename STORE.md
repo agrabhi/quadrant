@@ -17,6 +17,10 @@
 2. In Partner Center, start a new submission and fill in the sections below. You only have to type most of them the first time.
 3. Click **Submit for certification**. Microsoft reviews the app, usually within a few days.
 
+## Beta
+
+The app currently shows **Beta** in its tray tooltip, About box and file properties (`<ReleaseChannel>` in `Quadrant.csproj`). Store package versions can't carry a "beta" label, so say it in the listing instead: start the description with "Beta:", or submit to a private audience or as a package flight first. When the app leaves beta, empty `<ReleaseChannel>` and change the version prefix in `.github/workflows/build.yml` to `1.0.`.
+
 ## Submission answers
 
 **Pricing and availability:** Free, all markets (or choose).
