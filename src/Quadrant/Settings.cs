@@ -42,6 +42,7 @@ public sealed class Settings
         [nameof(SnapAction.RightThird)] = "Ctrl+Alt+G",
         [nameof(SnapAction.LeftTwoThirds)] = "Ctrl+Alt+E",
         [nameof(SnapAction.RightTwoThirds)] = "Ctrl+Alt+T",
+        [nameof(SnapAction.CenterTwoThirds)] = "Ctrl+Alt+R",
         [nameof(SnapAction.Maximize)] = "Ctrl+Alt+Enter",
         [nameof(SnapAction.AlmostMaximize)] = "Ctrl+Alt+M",
         [nameof(SnapAction.Center)] = "Ctrl+Alt+C",

@@ -25,6 +25,7 @@ public static class Layout
             SnapAction.RightThird => new Rectangle(x + 2 * tw, y, w - 2 * tw, h),
             SnapAction.LeftTwoThirds => new Rectangle(x, y, 2 * tw, h),
             SnapAction.RightTwoThirds => new Rectangle(x + tw, y, w - tw, h),
+            SnapAction.CenterTwoThirds => new Rectangle(x + w / 6, y, w - 2 * (w / 6), h),
             SnapAction.Maximize => wa,
             SnapAction.AlmostMaximize => Centered(wa, (int)(w * 0.9), (int)(h * 0.9)),
             SnapAction.Center => Centered(wa, Math.Min(current.Width, w), Math.Min(current.Height, h)),

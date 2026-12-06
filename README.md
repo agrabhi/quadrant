@@ -28,6 +28,7 @@ A blue 2×2 grid icon appears in the system tray. If you don't see it, click the
 | Bottom-left / Bottom-right quarter | Ctrl+Alt+J / K |
 | Left / Center / Right third | Ctrl+Alt+D / F / G |
 | Left / Right two-thirds | Ctrl+Alt+E / T |
+| Center two-thirds | Ctrl+Alt+R |
 | Maximize | Ctrl+Alt+Enter |
 | Almost maximize (90%) | Ctrl+Alt+M |
 | Center (keep size) | Ctrl+Alt+C |

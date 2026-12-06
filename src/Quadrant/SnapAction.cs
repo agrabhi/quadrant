@@ -15,6 +15,7 @@ public enum SnapAction
     RightThird,
     LeftTwoThirds,
     RightTwoThirds,
+    CenterTwoThirds,
     Maximize,
     AlmostMaximize,
     Center,
@@ -40,6 +41,7 @@ public static class SnapActionInfo
         SnapAction.RightThird => "Right Third",
         SnapAction.LeftTwoThirds => "Left Two Thirds",
         SnapAction.RightTwoThirds => "Right Two Thirds",
+        SnapAction.CenterTwoThirds => "Center Two Thirds",
         SnapAction.Maximize => "Maximize",
         SnapAction.AlmostMaximize => "Almost Maximize",
         SnapAction.Center => "Center",
@@ -58,7 +60,7 @@ public static class SnapActionInfo
     {
         new[] { SnapAction.LeftHalf, SnapAction.RightHalf, SnapAction.TopHalf, SnapAction.BottomHalf },
         new[] { SnapAction.TopLeft, SnapAction.TopRight, SnapAction.BottomLeft, SnapAction.BottomRight },
-        new[] { SnapAction.LeftThird, SnapAction.CenterThird, SnapAction.RightThird, SnapAction.LeftTwoThirds, SnapAction.RightTwoThirds },
+        new[] { SnapAction.LeftThird, SnapAction.CenterThird, SnapAction.RightThird, SnapAction.LeftTwoThirds, SnapAction.CenterTwoThirds, SnapAction.RightTwoThirds },
         new[] { SnapAction.Maximize, SnapAction.AlmostMaximize, SnapAction.Center, SnapAction.Restore },
         new[] { SnapAction.NextDisplay, SnapAction.PreviousDisplay },
     };
