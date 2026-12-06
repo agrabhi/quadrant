@@ -72,6 +72,16 @@ public sealed class WindowManager
 
         var target = Layout.Compute(action, screen.WorkingArea, current, _settings().Gap);
         if (target is null) return;
+
+        // Pressing Left/Right again when the window is already there moves it to the
+        // neighbouring monitor's opposite side (left half -> right half of the monitor to the left).
+        if (sizeBefore is null && Layout.RoughlyEqual(current, target.Value) &&
+            Layout.CrossMonitor(action) is { } cross &&
+            NeighbourScreen(screen, cross.Direction) is { } neighbour)
+        {
+            Apply(hwnd, cross.Mirror, neighbour);
+            return;
+        }
         Remember(hwnd, current, target.Value);
         MoveTo(hwnd, target.Value);
     }
@@ -90,6 +100,18 @@ public sealed class WindowManager
         if (_history.Count > 200)
             foreach (var dead in _history.Keys.Where(k => !Native.IsWindow(k)).ToList())
                 _history.Remove(dead);
+    }
+
+    /// <summary>The closest monitor directly to the left (-1) or right (+1) that overlaps vertically.</summary>
+    private static Screen? NeighbourScreen(Screen from, int direction)
+    {
+        var b = from.Bounds;
+        return Screen.AllScreens
+            .Where(s => s.DeviceName != from.DeviceName)
+            .Where(s => s.Bounds.Top < b.Bottom && s.Bounds.Bottom > b.Top)
+            .Where(s => direction < 0 ? s.Bounds.Right <= b.Left + 1 : s.Bounds.Left >= b.Right - 1)
+            .OrderBy(s => direction < 0 ? b.Left - s.Bounds.Right : s.Bounds.Left - b.Right)
+            .FirstOrDefault();
     }
 
     private void MoveToOtherDisplay(IntPtr hwnd, Screen from, int direction)

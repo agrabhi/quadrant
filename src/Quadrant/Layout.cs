@@ -37,6 +37,19 @@ public static class Layout
         return action == SnapAction.Center ? r : ApplyGap(r.Value, wa, gap);
     }
 
+    /// <summary>For actions on the left or right edge: which way to hop to the next monitor when the
+    /// action is repeated, and the mirrored action to apply there. Null for other actions.</summary>
+    public static (int Direction, SnapAction Mirror)? CrossMonitor(SnapAction a) => a switch
+    {
+        SnapAction.LeftHalf => (-1, SnapAction.RightHalf),
+        SnapAction.RightHalf => (+1, SnapAction.LeftHalf),
+        SnapAction.TopLeft => (-1, SnapAction.TopRight),
+        SnapAction.BottomLeft => (-1, SnapAction.BottomRight),
+        SnapAction.TopRight => (+1, SnapAction.TopLeft),
+        SnapAction.BottomRight => (+1, SnapAction.BottomLeft),
+        _ => null,
+    };
+
     /// <summary>Which drag-to-snap zone (if any) the cursor is in.
     /// <paramref name="blocked"/> says whether a given edge is shared with another monitor
     /// (those edges are ignored so dragging between monitors doesn't snap).</summary>
