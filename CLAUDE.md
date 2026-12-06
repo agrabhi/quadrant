@@ -29,6 +29,6 @@ Quadrant is a Windows system-tray app (C#, .NET 10, WinForms) that snaps windows
 - A settings window (currently users edit JSON in Notepad).
 - Restoring a window's original size as soon as it is dragged out of a snapped position (Magnet does this).
 - Custom user-defined layouts and zones.
-- Fill in real Store identity values in `packaging/store-identity.json` once the Partner Center app exists.
+- Store product ID: 9P9DJHMS2K0X (https://apps.microsoft.com/detail/9P9DJHMS2K0X). Identity values are in `packaging/store-identity.json`.
 - A winget manifest; code signing for the plain exe (unsigned exes trigger SmartScreen warnings).
 - Store name is "Quadrant Window Manager" (reserved; must match the manifest DisplayName). Publisher display name: Tambark Creek Solutions. The tray and short UI text keep "Quadrant".

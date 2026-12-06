@@ -1,6 +1,6 @@
 {
-  "_comment": "Copy these three values from Partner Center -> your app -> Product identity. Until then the placeholders below are used, which builds a package but can't be uploaded.",
-  "IdentityName": "PLACEHOLDER.Quadrant",
-  "Publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "_comment": "From Partner Center -> Quadrant Window Manager -> Product identity. Store ID: 9P9DJHMS2K0X",
+  "IdentityName": "TambarkCreekSolutions.QuadrantWindowManager",
+  "Publisher": "CN=94C72385-2340-45C0-8D5D-F7781EB9DFB3",
   "PublisherDisplayName": "Tambark Creek Solutions"
 }
