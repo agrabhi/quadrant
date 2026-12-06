@@ -1,0 +1,56 @@
+# Publishing Quadrant to the Microsoft Store
+
+## One-time setup
+
+1. **Developer account.** Go to https://storedeveloper.microsoft.com, choose **Get started for free**, then **Individual developer**. Sign in with a personal Microsoft account and complete the ID check.
+2. **Reserve the name.** In Partner Center, open **Apps and games**, choose **New product → MSIX or PWA app**, and reserve the name. If "Quadrant" is taken, pick another name. The app's display name then needs updating in `packaging/AppxManifest.xml`, `Quadrant.csproj` and the tray text.
+3. **Product identity.** In the app's **Product identity** page, copy these three values into `packaging/store-identity.json`:
+   - `Package/Identity/Name` → `IdentityName`
+   - `Package/Identity/Publisher` → `Publisher`
+   - `Package/Properties/PublisherDisplayName` → `PublisherDisplayName`
+
+   Commit and push. The next GitHub build produces an uploadable package.
+
+## Each release
+
+1. Open the latest successful **Build** run on the GitHub **Actions** tab and download the **Quadrant-MicrosoftStore** artifact. It contains a `.msixbundle` file.
+2. In Partner Center, start a new submission and fill in the sections below. You only have to type most of them the first time.
+3. Click **Submit for certification**. Microsoft reviews the app, usually within a few days.
+
+## Submission answers
+
+**Pricing and availability:** Free, all markets (or choose).
+
+**Properties**
+- Category: **Productivity** (subcategory: none)
+- "Does this product access, collect, or transmit personal information?" **No.** Because the answer is No, a privacy policy URL is optional. See `PRIVACY.md` if you want to publish one.
+- Product declarations: leave the defaults.
+
+**Age ratings:** complete the questionnaire. Quadrant has no user content, chat, purchases or online features, so every answer is No.
+
+**Packages:** upload the `.msixbundle`. Partner Center will ask why the app needs the **runFullTrust** capability. Suggested answer:
+
+> Quadrant is a classic Win32 (.NET WinForms) desktop app. It needs full trust to register global keyboard shortcuts and to move and resize other applications' windows, which is its core function.
+
+**Store listing (English):**
+
+- **Description:**
+  > Quadrant keeps your desktop organized. Snap any window into halves, quarters, thirds or two-thirds of the screen with a keyboard shortcut, or by dragging it to an edge or corner. A preview shows where it will land.
+  >
+  > • Keyboard shortcuts for every layout (Ctrl+Alt+arrows, and more), all customizable
+  > • Drag to an edge for halves, a corner for quarters, the top to maximize, or the bottom for thirds
+  > • Repeat Ctrl+Alt+← / → to move a window across monitors
+  > • Works with multiple monitors and mixed display scaling
+  > • Lives quietly in the system tray, with optional start with Windows
+  >
+  > Private by design: Quadrant never connects to the internet. No accounts, no ads, no tracking, no AI.
+- **Short description:** Snap windows into halves, quarters and thirds with shortcuts or by dragging.
+- **Features (one per line):** Keyboard window snapping · Drag-to-edge snapping with preview · Halves, quarters, thirds, two-thirds · Multi-monitor support · Customizable shortcuts · No data collection
+- **Search terms:** window manager, snap windows, tiling, split screen, productivity, multitasking, magnet
+- **Screenshots:** at least one, 1366×768 or larger. Suggested shots: the tray menu open, two windows snapped side by side, and the blue drag preview.
+- **Store logo:** `packaging/listing/StoreLogo-300x300.png`.
+
+## Notes
+- Each upload must have a higher version than the previous one. GitHub builds use `0.1.<build number>.0`, so this happens automatically. To move to 1.0, change the `0.1.` prefix in `.github/workflows/build.yml`.
+- The Store signs the package, so no code-signing certificate is needed for Store users.
+- Store installs keep settings in `%LOCALAPPDATA%\Packages\<package family>\LocalState`, and use the Windows startup-task mechanism for "Start with Windows" (the user can also change it in Task Manager → Startup apps).

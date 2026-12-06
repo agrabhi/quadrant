@@ -22,7 +22,7 @@ A blue 2×2 grid icon appears in the system tray. If you don't see it, click the
 
 | Action | Shortcut |
 |---|---|
-| Left / Right half | Ctrl+Alt+← / → |
+| Left / Right half (press again to move to the next monitor) | Ctrl+Alt+← / → |
 | Top / Bottom half | Ctrl+Alt+↑ / ↓ |
 | Top-left / Top-right quarter | Ctrl+Alt+U / I |
 | Bottom-left / Bottom-right quarter | Ctrl+Alt+J / K |
@@ -87,6 +87,14 @@ Pushing a version tag (for example `git tag v0.1.0 && git push --tags`) also pub
 ```
 
 This creates `publish\win-x64\Quadrant.exe` (plus an ARM64 version) that runs on any Windows 10 or 11 PC without .NET installed. Copy it anywhere, run it, and turn on **Start with Windows** from the tray menu.
+
+## Privacy
+
+Quadrant never connects to the internet: no telemetry, analytics, ads or AI. See [PRIVACY.md](PRIVACY.md).
+
+## Microsoft Store
+
+See [STORE.md](STORE.md). Each GitHub build also produces a Store-ready `.msixbundle`.
 
 ## Project layout
 

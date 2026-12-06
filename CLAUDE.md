@@ -6,7 +6,7 @@ Quadrant is a Windows system-tray app (C#, .NET 10, WinForms) that snaps windows
 - `dotnet build` builds the solution. `dotnet run --project src/Quadrant` runs it, and a tray icon appears.
 - `.\publish.ps1` makes self-contained single-file exes in `publish\win-x64` and `publish\win-arm64`.
 - Only one instance can run at a time (named mutex). Quit the tray app before running a new build.
-- Runtime errors are logged to `%APPDATA%\Quadrant\error.log`. Settings live in `%APPDATA%\Quadrant\settings.json`.
+- Runtime errors are logged to `error.log` and settings live in `settings.json`, both in `%APPDATA%\Quadrant` (or the package LocalState folder for Store installs).
 
 ## Architecture
 - `Layout.cs` holds pure geometry with no Win32 calls. Put new snap layouts and drag zones here, and keep them testable.
@@ -14,7 +14,10 @@ Quadrant is a Windows system-tray app (C#, .NET 10, WinForms) that snaps windows
 - `DragSnapper.cs` uses a WinEvent hook on `EVENT_SYSTEM_MOVESIZESTART/END`. A `WM_NCHITTEST` check skips border-resizes. A 15 ms timer polls the cursor during a drag. It snaps on release with two delayed applies, to win any race with Windows' own Snap.
 - `TrayApp.cs` is the `ApplicationContext`. It tracks the last real foreground window so tray-menu actions target it (clicking the tray moves focus to the taskbar).
 - The app is per-monitor DPI aware (V2), set in the csproj, so all coordinates are physical pixels.
-- All P/Invoke lives in `Native.cs`.
+- All P/Invoke lives in `Native.cs`, except package detection in `Packaging.cs`.
+- `Packaging.cs` detects a Microsoft Store (MSIX) install. Packaged builds keep settings in the package LocalState folder and use the manifest StartupTask (`QuadrantStartup`); plain .exe builds use %APPDATA% and the HKCU Run key.
+- Store packaging lives in `packaging/` (manifest template, assets, `build-msix.ps1`, `store-identity.json`); CI builds the `.msixbundle`. See `STORE.md`.
+- Privacy promise (see `PRIVACY.md`): no network access, telemetry, analytics or AI. Don't add any without the owner explicitly asking.
 
 ## Conventions
 - Adding a snap action means: add it to the `SnapAction` enum, add a `DisplayName`, add it to `MenuGroups`, add a case in `Layout.Compute`, and add a default in `Settings.DefaultHotkeys`. Every action must have a default hotkey entry, even if it is `""`.
@@ -26,5 +29,6 @@ Quadrant is a Windows system-tray app (C#, .NET 10, WinForms) that snaps windows
 - A settings window (currently users edit JSON in Notepad).
 - Restoring a window's original size as soon as it is dragged out of a snapped position (Magnet does this).
 - Custom user-defined layouts and zones.
-- Packaging: MSIX for the Microsoft Store, a winget manifest, and code signing (unsigned exes trigger SmartScreen warnings).
+- Fill in real Store identity values in `packaging/store-identity.json` once the Partner Center app exists.
+- A winget manifest; code signing for the plain exe (unsigned exes trigger SmartScreen warnings).
 - Before publishing, check that the name "Quadrant" is free in the Store and on winget, and change it if it isn't.

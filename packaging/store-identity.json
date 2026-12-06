@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy these three values from Partner Center -> your app -> Product identity. Until then the placeholders below are used, which builds a package but can't be uploaded.",
+  "IdentityName": "PLACEHOLDER.Quadrant",
+  "Publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "PublisherDisplayName": "Abhishek Agrawal"
+}

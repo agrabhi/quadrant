@@ -1,13 +1,8 @@
-using Microsoft.Win32;
-
 namespace Quadrant;
 
 /// <summary>The app itself: a system-tray icon with a menu, global hotkeys and drag-to-snap.</summary>
 public sealed class TrayApp : ApplicationContext
 {
-    private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValue = "Quadrant";
-
     private Settings _settings;
     private readonly WindowManager _windows;
     private readonly HotkeyManager _hotkeys = new();
@@ -82,8 +77,27 @@ public sealed class TrayApp : ApplicationContext
         drag.CheckedChanged += (_, _) => { _settings.DragToSnap = drag.Checked; SaveSettings(); };
         menu.Items.Add(drag);
 
-        var startup = new ToolStripMenuItem("Start with Windows") { Checked = IsStartupEnabled(), CheckOnClick = true };
-        startup.CheckedChanged += (_, _) => SetStartup(startup.Checked);
+        var startup = new ToolStripMenuItem("Start with Windows") { CheckOnClick = true };
+        bool updatingStartup = false;
+        startup.CheckedChanged += async (_, _) =>
+        {
+            if (updatingStartup) return;
+            var error = await Packaging.SetStartupAsync(startup.Checked);
+            if (error is null) return;
+            Notify(error, ToolTipIcon.Warning);
+            updatingStartup = true;
+            startup.Checked = !startup.Checked; // put the tick back the way it was
+            updatingStartup = false;
+        };
+        _ = InitStartupItemAsync();
+        async Task InitStartupItemAsync()
+        {
+            bool on;
+            try { on = await Packaging.IsStartupEnabledAsync(); } catch { return; }
+            updatingStartup = true;
+            startup.Checked = on;
+            updatingStartup = false;
+        }
         menu.Items.Add(startup);
 
         var pause = new ToolStripMenuItem("Pause Quadrant") { Checked = _paused, CheckOnClick = true };
@@ -160,28 +174,6 @@ public sealed class TrayApp : ApplicationContext
         if (File.Exists(marker)) return false;
         try { Directory.CreateDirectory(Settings.Folder); File.WriteAllText(marker, ""); } catch { }
         return true;
-    }
-
-    // ---- start with Windows (per-user, no admin needed) ----
-
-    private static bool IsStartupEnabled()
-    {
-        using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-        return key?.GetValue(RunValue) is string;
-    }
-
-    private void SetStartup(bool enabled)
-    {
-        try
-        {
-            using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (enabled) key.SetValue(RunValue, $"\"{Environment.ProcessPath}\"");
-            else key.DeleteValue(RunValue, throwOnMissingValue: false);
-        }
-        catch (Exception ex)
-        {
-            Notify($"Couldn't change startup setting: {ex.Message}", ToolTipIcon.Warning);
-        }
     }
 
     protected override void Dispose(bool disposing)

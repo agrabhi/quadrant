@@ -3,7 +3,8 @@ using System.Text.Json.Serialization;
 
 namespace Quadrant;
 
-/// <summary>User settings, stored as JSON in %APPDATA%\Quadrant\settings.json.</summary>
+/// <summary>User settings, stored as JSON in %APPDATA%\Quadrant\settings.json
+/// (or the package's LocalState folder for Microsoft Store installs).</summary>
 public sealed class Settings
 {
     /// <summary>Snap a window by dragging it to a screen edge or corner.</summary>
@@ -53,7 +54,7 @@ public sealed class Settings
 
     // ---- persistence ----
 
-    public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Quadrant");
+    public static string Folder => Packaging.SettingsFolder;
     public static string FilePath => Path.Combine(Folder, "settings.json");
 
     private static readonly JsonSerializerOptions JsonOptions = new()

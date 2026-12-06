@@ -44,6 +44,17 @@ jobs:
             Quadrant-win-x64.zip
             Quadrant-win-arm64.zip
 
+      # Microsoft Store package. Version 0.1.<build number>, so every build has a higher version
+      # than the last (the Store rejects an upload whose version isn't higher).
+      - name: Build Microsoft Store package
+        shell: pwsh
+        run: ./packaging/build-msix.ps1 -Version "0.1.${{ github.run_number }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Quadrant-MicrosoftStore
+          path: publish/*.msixbundle
+
       - name: Create release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
