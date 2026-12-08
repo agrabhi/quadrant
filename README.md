@@ -1,8 +1,10 @@
-# Quadrant
+# Quadrant Window Manager
 
-Window snapping for Windows, inspired by [Magnet](https://magnet.crowdcafe.com) on the Mac. Quadrant lives in the system tray. It lets you arrange windows into halves, quarters and thirds with keyboard shortcuts, or by dragging a window to a screen edge or corner.
+**A free, Magnet-style window manager for Windows.** If you use [Magnet](https://magnet.crowdcafe.com) on your Mac and miss it on your PC, Quadrant gives you the same way of working: snap any window into halves, quarters, thirds or two-thirds of the screen with a keyboard shortcut, or by dragging it to a screen edge or corner. It lives quietly in the system tray, never connects to the internet, and has no tracking and no AI.
 
-## Run it (first time)
+**[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9P9DJHMS2K0X)** (free, beta). Or download a standalone `Quadrant.exe` from the [latest build](../../actions/workflows/build.yml) under **Artifacts**.
+
+## Build and run from source
 
 You need the **.NET 10 SDK** (or newer). Check what you have with `dotnet --list-sdks`. If nothing is installed:
 
@@ -71,7 +73,7 @@ Modifiers you can use in shortcuts: `Ctrl`, `Alt`, `Shift`, `Win`. Keys can be l
 - **Admin windows.** Windows running as Administrator (Task Manager, for example) can't be moved by a normal app. This is a Windows security rule. You can run Quadrant as admin if you need it.
 - **Windows' built-in Snap.** It also reacts to edge drags. The two usually agree, because both make halves and quarters. If they fight, turn off Settings → System → Multitasking → **Snap windows**.
 
-## Download a ready-made .exe
+## Download a ready-made .exe (no Store)
 
 Every push to `main` is built on a Windows machine by GitHub Actions. To download the result:
 
