@@ -1,6 +1,6 @@
 # Quadrant
 
-Window snapping for Windows, inspired by Magnet on the Mac. Quadrant lives in the system tray. It lets you arrange windows into halves, quarters and thirds with keyboard shortcuts, or by dragging a window to a screen edge or corner.
+Window snapping for Windows, inspired by [Magnet](https://magnet.crowdcafe.com) on the Mac. Quadrant lives in the system tray. It lets you arrange windows into halves, quarters and thirds with keyboard shortcuts, or by dragging a window to a screen edge or corner.
 
 ## Run it (first time)
 
@@ -87,6 +87,10 @@ Pushing a version tag (for example `git tag v0.1.0 && git push --tags`) also pub
 ```
 
 This creates `publish\win-x64\Quadrant.exe` (plus an ARM64 version) that runs on any Windows 10 or 11 PC without .NET installed. Copy it anywhere, run it, and turn on **Start with Windows** from the tray menu.
+
+## Credits
+
+Quadrant is inspired by [Magnet](https://magnet.crowdcafe.com), the excellent window manager for macOS, and borrows its keyboard-shortcut layout. Quadrant is an independent project and is not affiliated with or endorsed by Magnet or its developers.
 
 ## Privacy
 

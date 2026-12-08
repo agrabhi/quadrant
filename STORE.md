@@ -61,9 +61,11 @@ The app currently shows **Beta** in its tray tooltip, About box and file propert
   > • Lives quietly in the system tray, with optional start with Windows
   >
   > Private by design: Quadrant never connects to the internet. No accounts, no ads, no tracking, no AI.
+  >
+  > Inspired by Magnet, the window manager for macOS (magnet.crowdcafe.com). Quadrant is an independent app and is not affiliated with or endorsed by Magnet or its developers.
 - **Short description:** Snap windows into halves, quarters and thirds with shortcuts or by dragging.
 - **Features (one per line):** Keyboard window snapping · Drag-to-edge snapping with preview · Halves, quarters, thirds, two-thirds · Multi-monitor support · Customizable shortcuts · No data collection
-- **Search terms:** window manager, snap windows, tiling, split screen, productivity, multitasking, magnet
+- **Search terms:** window manager, snap windows, window tiling, split screen, keyboard shortcuts, multitasking, productivity. Don't use "Magnet" as a search term: using another product's name to draw search traffic can break Store policy.
 - **Screenshots:** at least one, 1366×768 or larger. Suggested shots: the tray menu open, two windows snapped side by side, and the blue drag preview.
 - **Store logo:** `packaging/listing/StoreLogo-300x300.png`.
 
