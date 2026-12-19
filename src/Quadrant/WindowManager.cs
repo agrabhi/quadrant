@@ -6,7 +6,9 @@ public sealed class WindowManager
     private readonly Func<Settings> _settings;
 
     // Remembers each window's size before we first snapped it, so "Restore" can put it back.
-    private readonly Dictionary<IntPtr, (Rectangle Original, Rectangle Snapped)> _history = new();
+    // Original: size before the first snap. Snapped: where the window actually ended up after our
+    // last move (apps can round their own size, so this may differ from the target). Action: last snap.
+    private readonly Dictionary<IntPtr, (Rectangle Original, Rectangle Snapped, SnapAction? Action)> _history = new();
 
     public WindowManager(Func<Settings> settings) => _settings = settings;
 
@@ -65,8 +67,9 @@ public sealed class WindowManager
                 return;
 
             case SnapAction.Maximize when _settings().Gap <= 0 && (Native.GetStyle(hwnd) & Native.WS_MAXIMIZEBOX) != 0:
-                Remember(hwnd, current, screen.WorkingArea);
+                Remember(hwnd, current);
                 Native.ShowWindow(hwnd, Native.SW_MAXIMIZE);
+                Recorded(hwnd, action);
                 return;
         }
 
@@ -75,26 +78,41 @@ public sealed class WindowManager
 
         // Pressing Left/Right again when the window is already there moves it to the
         // neighbouring monitor's opposite side (left half -> right half of the monitor to the left).
-        if (sizeBefore is null && Layout.RoughlyEqual(current, target.Value) &&
+        if (sizeBefore is null && IsAlreadyThere(hwnd, action, current, target.Value) &&
             Layout.CrossMonitor(action) is { } cross &&
             NeighbourScreen(screen, cross.Direction) is { } neighbour)
         {
             Apply(hwnd, cross.Mirror, neighbour);
             return;
         }
-        Remember(hwnd, current, target.Value);
+        Remember(hwnd, current);
         MoveTo(hwnd, target.Value);
+        Recorded(hwnd, action);
     }
 
-    private void Remember(IntPtr hwnd, Rectangle current, Rectangle target)
+    /// <summary>True if the window is already in the spot this action would put it: either it matches the
+    /// target, or this same action put it where it is now (some apps round their size, e.g. terminals
+    /// sizing to whole characters, so they never match the target exactly).</summary>
+    private bool IsAlreadyThere(IntPtr hwnd, SnapAction action, Rectangle current, Rectangle target) =>
+        Layout.RoughlyEqual(current, target) ||
+        (_history.TryGetValue(hwnd, out var prev) && prev.Action == action && Layout.RoughlyEqual(prev.Snapped, current, 8));
+
+    /// <summary>Notes where the window really ended up after a snap, and which action put it there.</summary>
+    private void Recorded(IntPtr hwnd, SnapAction action)
+    {
+        if (_history.TryGetValue(hwnd, out var h))
+            _history[hwnd] = (h.Original, VisibleBounds(hwnd), action);
+    }
+
+    private void Remember(IntPtr hwnd, Rectangle current)
     {
         // If the window is still where we last snapped it, keep the original pre-snap size.
         // Otherwise the user has moved/resized it since, so its current size becomes the new "original".
         var original = _history.TryGetValue(hwnd, out var prev) &&
-                       (Native.IsZoomed(hwnd) || Layout.RoughlyEqual(prev.Snapped, current))
+                       (Native.IsZoomed(hwnd) || Layout.RoughlyEqual(prev.Snapped, current, 8))
             ? prev.Original
             : current;
-        _history[hwnd] = (original, target);
+        _history[hwnd] = (original, current, null);
 
         // Avoid unbounded growth from windows that have since closed.
         if (_history.Count > 200)
@@ -102,15 +120,18 @@ public sealed class WindowManager
                 _history.Remove(dead);
     }
 
-    /// <summary>The closest monitor directly to the left (-1) or right (+1) that overlaps vertically.</summary>
+    /// <summary>The nearest monitor to the left (-1) or right (+1). Monitors don't have to line up:
+    /// any monitor whose centre is on that side counts, preferring the closest one.</summary>
     private static Screen? NeighbourScreen(Screen from, int direction)
     {
         var b = from.Bounds;
+        var c = new Point(b.X + b.Width / 2, b.Y + b.Height / 2);
         return Screen.AllScreens
             .Where(s => s.DeviceName != from.DeviceName)
-            .Where(s => s.Bounds.Top < b.Bottom && s.Bounds.Bottom > b.Top)
-            .Where(s => direction < 0 ? s.Bounds.Right <= b.Left + 1 : s.Bounds.Left >= b.Right - 1)
-            .OrderBy(s => direction < 0 ? b.Left - s.Bounds.Right : s.Bounds.Left - b.Right)
+            .Select(s => (Screen: s, Centre: new Point(s.Bounds.X + s.Bounds.Width / 2, s.Bounds.Y + s.Bounds.Height / 2)))
+            .Where(x => direction < 0 ? x.Centre.X < c.X : x.Centre.X > c.X)
+            .OrderBy(x => Math.Abs(x.Centre.X - c.X) + 2L * Math.Abs(x.Centre.Y - c.Y))
+            .Select(x => x.Screen)
             .FirstOrDefault();
     }
 
