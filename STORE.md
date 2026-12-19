@@ -75,3 +75,18 @@ The app currently shows **Beta** in its tray tooltip, About box and file propert
 - Each upload must have a higher version than the previous one. GitHub builds use `0.1.<build number>.0`, so this happens automatically. To move to 1.0, change the `0.1.` prefix in `.github/workflows/build.yml`.
 - The Store signs the package, so no code-signing certificate is needed for Store users.
 - Store installs keep settings in `%LOCALAPPDATA%\Packages\<package family>\LocalState`, and use the Windows startup-task mechanism for "Start with Windows" (the user can also change it in Task Manager → Startup apps).
+
+## Automatic publishing from GitHub
+
+Pushing a version tag (`git tag v0.2.0` then `git push --tags`) makes the GitHub build upload the new package to Partner Center and submit it for certification. The listing text stays as it is in Partner Center. This needs a one-time setup:
+
+1. **Partner Center → Account settings → Tenants**: choose **Create** to make a new Microsoft Entra ID tenant, or associate one you already have.
+2. **Account settings → User management → Microsoft Entra applications → Create Microsoft Entra application.** Give it the **Manager** role. Then open it and click **Add new key**. Copy the **Client ID** and **Key** right away, because the key is shown only once.
+3. Note your **Tenant ID** (on the same app page) and **Seller ID** (Account settings → Legal info → Developer → Seller ID).
+4. **GitHub → this repository → Settings → Secrets and variables → Actions → New repository secret**. Add four secrets:
+   - `PARTNER_CENTER_TENANT_ID`
+   - `PARTNER_CENTER_SELLER_ID`
+   - `PARTNER_CENTER_CLIENT_ID`
+   - `PARTNER_CENTER_CLIENT_SECRET` (the key)
+
+Until the secrets exist, tagged builds skip this step with a warning. If a draft submission is open in Partner Center, submit or delete it first, so the automatic one doesn't clash with it. The key expires (you choose 1 or 2 years); when it does, add a new key and update the secret.
